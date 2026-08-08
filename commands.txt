@@ -1,0 +1,23 @@
+# 1. Backend install
+cd backend
+python -m venv venv && source venv/bin/activate
+pip install -e ".[dev]"
+
+# 2. Backend start test
+uvicorn app.main:app --port 8000 &
+sleep 3
+curl -s http://localhost:8000/api/v1/health | grep -q "healthy" && echo "✅ Backend healthy" || echo "❌ Backend failed"
+kill %1 2>/dev/null
+
+# 3. Tests
+pytest -v
+
+# 4. Frontend install
+cd ../frontend
+npm install
+
+# 5. Frontend build
+npm run build
+
+# 6. Frontend dev
+npm run dev
