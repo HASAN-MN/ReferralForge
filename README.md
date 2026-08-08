@@ -52,3 +52,133 @@ ReferralForge follows a clean, layered architecture designed for reliability, te
 │  draft → critique →  │    │  • Gmail OAuth API                 │
 │  finalize            │    │  • FAISS Vector Store              │
 └──────────────────────┘    └────────────────────────────────────┘
+
+### Tech Stack
+
+| Layer | Technology | Why |
+|-------|-----------|-----|
+| **Backend** | FastAPI (Python 3.11+) | Async, auto-docs, Pydantic validation |
+| **Agent** | LangGraph | Stateful, multi-step workflows with self-correction |
+| **LLM** | Groq (Llama 3.3 70B) + Gemini + Ollama | Free-tier, routed by task (cheap for scoring, quality for drafts) |
+| **Embeddings** | Sentence-Transformers (all-MiniLM-L6-v2) | Local, free, fast |
+| **Vector DB** | FAISS | Zero-cost, local semantic search |
+| **Database** | SQLite (dev) → PostgreSQL (prod on Neon) | Free tiers, easy migration |
+| **Cache/Queue** | Redis (Upstash) | Rate-limiting, background jobs |
+| **Frontend** | React + Vite + Tailwind CSS | Fast dev, modern UI |
+| **Email** | Gmail API (OAuth2) | Compliant, sends from your account |
+| **Testing** | pytest + respx + Playwright | Unit, integration, E2E coverage |
+| **CI/CD** | GitHub Actions | Automated linting, testing, deployment |
+
+## 🚀 Installation
+
+### Prerequisites
+- Python 3.11+
+- Node.js 18+
+- Git
+
+### Step-by-Step Setup
+
+#### 1️ Clone the Repository
+```bash
+git clone https://github.com/Hasan-MN/referralforge.git
+cd referralforge
+
+
+### Backend Setup
+
+cd backend
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+### Frontend Setup
+
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+
+### Configuration
+
+Create a .env file in the backend directory.
+
+# LLM APIs (at least one required)
+GROQ_API_KEY=your_groq_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
+OLLAMA_BASE_URL=http://localhost:11434
+
+# Job APIs (optional — app gracefully skips if missing)
+ADZUNA_APP_ID=your_adzuna_app_id
+ADZUNA_APP_KEY=your_adzuna_app_key
+
+# Gmail OAuth (required for sending emails)
+GMAIL_CLIENT_ID=your_gmail_client_id
+GMAIL_CLIENT_SECRET=your_gmail_client_secret
+GMAIL_REDIRECT_URI=http://localhost:8000/api/v1/outreach/gmail/callback
+
+# Database
+DATABASE_URL=sqlite+aiosqlite:///./referralforge.db
+
+# Redis (optional for caching/queue)
+REDIS_URL=redis://localhost:6379/0
+
+# Application Settings
+MAX_DAILY_EMAIL_SENDS=30
+MIN_MATCH_SCORE=0.65
+TARGET_LOCATION=Germany (All Cities)
+
+### Usage Guide
+
+1. Upload Your CV
+Click "Choose File" on the Dashboard
+Upload your PDF resume
+System extracts: name, skills, target roles, experience
+2. Fetch Job Openings
+Auto-triggers after CV upload
+Pulls relevant jobs from multiple sources
+Filters based on YOUR extracted profile (not hardcoded AI/ML only!)
+3. Run AI Matching
+Click "Run AI Matching"
+Agent scores each job against your profile
+Generates ranked list with:
+Match Score (0-100%)
+Key Strengths (why you fit)
+Potential Gaps (what's missing)
+Evidence (specific reasoning)
+4. Generate Personalized Drafts
+Go to Matches page
+Select a high-scoring job
+Choose a contact (or add one in Contacts tab)
+Click "Generate Draft"
+Agent crafts personalized email/LinkedIn message
+5. Review & Send
+Go to Review queue
+Edit the draft if needed
+Click "Approve"
+Choose:
+Send via Gmail (OAuth-secured)
+Copy for LinkedIn (paste manually)
+6. Track Analytics
+Dashboard shows funnel: Jobs → Matches → Drafts → Sent → Replies
+Monitor your reply rate and optimize
+
+### Testing
+
+cd backend
+
+# Run all tests
+pytest -v
+
+# Run with coverage
+pytest --cov=app --cov-report=html
+
+# Run specific test types
+pytest tests/test_profile_service.py  # Unit tests
+pytest tests/test_agent_nodes.py      # Agent evaluation
