@@ -53,7 +53,7 @@ ReferralForge follows a clean, layered architecture designed for reliability, te
 │  finalize            │    │  • FAISS Vector Store              │
 └──────────────────────┘    └────────────────────────────────────┘
 
-### Tech Stack
+## Tech Stack
 
 | Layer | Technology | Why |
 |-------|-----------|-----|
@@ -71,12 +71,13 @@ ReferralForge follows a clean, layered architecture designed for reliability, te
 
 ## 🚀 Installation
 
-### Prerequisites
+## Prerequisites
+
 - Python 3.11+
 - Node.js 18+
 - Git
 
-### Step-by-Step Setup
+## Step-by-Step Setup
 
 #### 1️ Clone the Repository
 ```bash
@@ -84,7 +85,7 @@ git clone https://github.com/Hasan-MN/referralforge.git
 cd referralforge
 
 
-### Backend Setup
+## Backend Setup
 
 cd backend
 
@@ -95,7 +96,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 # Install dependencies
 pip install -r requirements.txt
 
-### Frontend Setup
+## Frontend Setup
 
 cd frontend
 
